@@ -75,8 +75,11 @@ begin
   -- ---- structure ------------------------------------------------------------
   select string_agg(tgname, ',' order by tgname) into t from pg_trigger
    where tgrelid = 'public.supplier_bills'::regclass and not tgisinternal;
+  -- finance_bill_void_credit: 20261123110000 (supplier credit notes); finance_supplier_bills_audit:
+  -- 20261125120000 (audit trail); finance_period_lock: 20261125140000 (accounting settings).
   if t is distinct from 'finance_bill_category,finance_bill_guard,finance_bill_po_link,finance_bill_rate_to_lines,'
-       || 'finance_bill_sign_off,finance_bill_to_ringgit,finance_bill_void_contra,finance_void_stamp' then
+       || 'finance_bill_sign_off,finance_bill_to_ringgit,finance_bill_void_contra,finance_bill_void_credit,'
+       || 'finance_period_lock,finance_supplier_bills_audit,finance_void_stamp' then
     fails := fails || format('triggers on supplier_bills are: %s', t);
   end if;
   select string_agg(tgname, ',' order by tgname) into t from pg_trigger
