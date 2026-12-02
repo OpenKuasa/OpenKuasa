@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createCrmTools } from '@/lib/ai/crm-tools';
+import { buildBillings } from '@/lib/crm/billings';
+import { klDay } from '@/lib/crm/deal-stats';
 
 const CONTACT = '11111111-1111-4111-8111-111111111111';
 const DEAL = '22222222-2222-4222-8222-222222222222';
@@ -20,6 +22,15 @@ function fakeClient(tables: Record<string, Record<string, unknown>[]>) {
   return { from } as never;
 }
 
+/**
+ * The day the fixture dates its invoices. It has to be the Kuala Lumpur day, because that is the
+ * month `buildBillings` counts (`src/lib/crm/billings.ts` uses `klDay`); a UTC date here is the
+ * previous month for the eight hours between 16:00 and midnight UTC on the last day of a month.
+ */
+function invoiceDay(now: Date) {
+  return klDay(now);
+}
+
 function invoiceRow(n: number, status: string, total: number, paid: number, customerId = CUSTOMER) {
   return {
     id: `inv-${n}`,
@@ -27,7 +38,7 @@ function invoiceRow(n: number, status: string, total: number, paid: number, cust
     customer_id: customerId,
     customer_name: customerId === CUSTOMER ? 'Aisyah Trading' : 'Zaki Enterprise',
     // The database sends numbers as text.
-    invoice_date: `${new Date().toISOString().slice(0, 8)}0${n}`,
+    invoice_date: `${invoiceDay(new Date()).slice(0, 8)}0${n}`,
     due_date: '2099-01-01',
     total: total.toFixed(2),
     paid: paid.toFixed(2),
@@ -175,6 +186,19 @@ describe('Kasturi’s billing lookups', () => {
     expect(Object.keys(all).filter((name) => /invoice/i.test(name))).toEqual(['listBillingInvoices']);
     const viewer = createCrmTools({ client: fakeClient(TABLES), orgId: 'org1', userId: 'user1', canWrite: false });
     expect(Object.keys(viewer)).toEqual(expect.arrayContaining(['getBillingSummary', 'listBillingInvoices']));
+  });
+});
+
+describe('Kasturi’s billing summary counts the month in Kuala Lumpur', () => {
+  it('read a UTC date near midnight as the Kuala Lumpur day it is, not the month before', () => {
+    // 04:25 on 1 Dec in Kuala Lumpur, still 30 Nov in UTC.
+    const now = new Date('2026-11-30T20:25:00Z');
+    expect(invoiceDay(now)).toBe('2026-12-01');
+    const rows = INVOICES.map((row, i) => ({ ...row, invoice_date: `${invoiceDay(now).slice(0, 8)}0${i + 1}` }));
+    const model = buildBillings(rows as never, now);
+    expect(model.monthTitle).toBe('December 2026');
+    expect(model.stats.billedThisMonthCount).toBe(3);
+    expect(model.stats.billedThisMonth).toBe(750);
   });
 });
 
