@@ -12,6 +12,7 @@
  * the ringgit out. A quoted RFQ becomes a purchase order in its currency.
  */
 import { z } from 'zod';
+import { todayInMalaysia } from '@/lib/people/dates';
 import { BASE_CURRENCY, isDocumentCurrency } from './currencies';
 import { CURRENCY_MESSAGES, type RateSource, wholeUnitsError } from './document-currency';
 import {
@@ -113,7 +114,7 @@ const saveRfqBase = z
     source_rfq_id: z.string({ error: M.gone }).uuid(M.gone).optional(),
     supplier_id: z.string({ error: M.supplier }).uuid(M.supplier),
     // Defaults to today when the request does not give a date (an RFQ is usually raised the day it is drafted).
-    rfq_date: isoDate.default(() => new Date().toISOString().slice(0, 10)),
+    rfq_date: isoDate.default(() => todayInMalaysia(new Date())),
     reply_by: replyBy.default(null),
     notes: optionalText.default(null),
     lines: z.array(rfqLine, { error: M.lines }).min(1, M.lines).max(RFQ_LINES_MAX, M.tooManyLines),

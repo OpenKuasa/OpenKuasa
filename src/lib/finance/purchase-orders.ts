@@ -14,6 +14,7 @@
  */
 import { z } from 'zod';
 import type { OrgRole } from '@/lib/auth/current-org';
+import { todayInMalaysia } from '@/lib/people/dates';
 import { addDaysIso } from './bill-math';
 import { BILL_MESSAGES, saveBill } from './bills';
 import { BASE_CURRENCY, isDocumentCurrency } from './currencies';
@@ -126,7 +127,7 @@ const savePurchaseOrderBase = z
     id: orderId.optional(),
     supplier_id: z.string({ error: M.supplier }).uuid(M.supplier),
     // Defaults to today when the request does not give a date (a purchase order is usually raised the day it is drafted).
-    po_date: isoDate.default(() => new Date().toISOString().slice(0, 10)),
+    po_date: isoDate.default(() => todayInMalaysia(new Date())),
     expected_date: expectedDate.default(null),
     payment_terms_days: paymentTerms.default(null),
     delivery_address: deliveryAddress.default(null),
@@ -203,7 +204,7 @@ export const receivePurchaseOrderInput = purchaseOrderIdInput.extend({
 
 export const billFromPurchaseOrderInput = purchaseOrderIdInput.extend({
   // Defaults to today when the request does not give a date (the bill is raised the day it is drafted).
-  bill_date: isoDate.default(() => new Date().toISOString().slice(0, 10)),
+  bill_date: isoDate.default(() => todayInMalaysia(new Date())),
 });
 
 const REFUSALS: Record<string, string> = {
