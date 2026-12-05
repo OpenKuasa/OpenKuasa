@@ -7,6 +7,7 @@
  * adds them up. org_id comes from the context.
  */
 import { z } from 'zod';
+import { todayInMalaysia } from '@/lib/people/dates';
 import { DOCUMENT_LINES_MAX, isoDate, optionalText } from './document-lines';
 import {
   type FinResult,
@@ -109,7 +110,7 @@ export const saveJournalInput = z.object({
   /** Present to change a draft; absent to create one. */
   id: journalId.optional(),
   // Defaults to today when the request does not give a date (a manual journal is usually dated the day it is drafted).
-  journal_date: isoDate.default(() => new Date().toISOString().slice(0, 10)),
+  journal_date: isoDate.default(() => todayInMalaysia(new Date())),
   description: z.string({ error: M.description }).trim().min(1, M.description).max(200, M.description),
   lines: z.array(journalLine, { error: M.lines }).min(1, M.lines).max(JOURNAL_LINES_MAX, M.tooManyLines),
 });
@@ -117,7 +118,7 @@ export const saveJournalInput = z.object({
 export const journalIdInput = z.object({ id: journalId });
 export const reverseJournalInput = journalIdInput.extend({
   // Defaults to today when the request does not give a date (the reversal is dated the day it is drafted).
-  reversal_date: isoDate.default(() => new Date().toISOString().slice(0, 10)),
+  reversal_date: isoDate.default(() => todayInMalaysia(new Date())),
 });
 
 /* ---- refusals --------------------------------------------------------- */
