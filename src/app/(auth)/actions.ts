@@ -7,6 +7,8 @@ import { createClient } from '@/lib/supabase/server';
 import { REMEMBER_COOKIE } from '@/lib/supabase/remember';
 import { recordEvent } from '@/lib/events';
 import { getMfaStatus, mfaVerifyHref } from '@/lib/auth/mfa';
+import { NO_SIGN_IN_NOTICE } from '@/lib/auth/preview-mode';
+import { hasSupabaseEnv } from '@/lib/auth/viewer';
 import {
   RECOVERY_COOKIE,
   isRecoveryMarkerValid,
@@ -195,6 +197,9 @@ export async function requestPasswordResetAction(
   formData: FormData,
 ): Promise<AuthState> {
   const email = String(formData.get('email') ?? '').trim();
+  // No project means no sign-in, so there is nothing to reset and no client to
+  // build. Answer the same way whether or not the address is real.
+  if (!hasSupabaseEnv()) return { error: NO_SIGN_IN_NOTICE, values: { email } };
   const parsed = resetRequestSchema.safeParse({ email });
   if (!parsed.success) {
     return { error: parsed.error.issues[0].message, values: { email } };
@@ -226,6 +231,8 @@ export async function updatePasswordAction(
   formData: FormData,
 ): Promise<AuthState> {
   const password = String(formData.get('password') ?? '');
+  // No project means no sign-in, so no reset link can have been opened.
+  if (!hasSupabaseEnv()) return { error: NO_SIGN_IN_NOTICE };
   const parsed = newPasswordSchema.safeParse({ password });
   if (!parsed.success) {
     return { error: parsed.error.issues[0].message };

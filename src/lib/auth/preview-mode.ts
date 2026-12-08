@@ -57,3 +57,12 @@ export function usesSampleData(): boolean {
 export const PREVIEW_BLOCKED_MESSAGE =
   'This server is not configured: NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY must both be set in production. ' +
   'Requests are answered with 503 until they are. To run the sample-data preview on purpose instead, set OPENKUASA_PREVIEW=1.';
+
+/**
+ * What the reset path answers when the server has no project. Such a copy has
+ * no sign-in, so there is no password to reset, and building a client against
+ * no project would raise instead of telling the person that.
+ */
+export const NO_SIGN_IN_NOTICE =
+  'This copy runs on sample data, so nobody signs in and there is no password to reset.';
+

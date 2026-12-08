@@ -8,6 +8,8 @@ import {
   RECOVERY_COOKIE,
   isRecoveryMarkerValid,
 } from '@/lib/auth/recovery-marker';
+import { NO_SIGN_IN_NOTICE } from '@/lib/auth/preview-mode';
+import { hasSupabaseEnv } from '@/lib/auth/viewer';
 import { createClient } from '@/lib/supabase/server';
 
 export const metadata: Metadata = {
@@ -17,6 +19,27 @@ export const metadata: Metadata = {
 const linkClass = 'font-semibold text-primary hover:underline';
 
 export default async function ResetPasswordPage() {
+  // A copy with no project has no sign-in, so no reset link can be sent or
+  // opened here. Say that before building a client against nothing.
+  if (!hasSupabaseEnv()) {
+    return (
+      <AuthShell>
+        <div className="space-y-1.5 text-center">
+          <h1 className="text-3xl font-bold tracking-tight">
+            This copy has no sign-in
+          </h1>
+          <p className="text-sm text-muted-foreground">{NO_SIGN_IN_NOTICE}</p>
+        </div>
+
+        <p className="text-center text-sm text-muted-foreground">
+          <Link href="/command" className={linkClass}>
+            Open the workspace
+          </Link>
+        </p>
+      </AuthShell>
+    );
+  }
+
   // Reaching this page requires the recovery session set by /auth/confirm.
   // Without it the link was never followed or has expired.
   const supabase = await createClient();
