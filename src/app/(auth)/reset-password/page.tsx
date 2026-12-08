@@ -25,8 +25,8 @@ export default async function ResetPasswordPage() {
     return (
       <AuthShell>
         <div className="space-y-1.5 text-center">
-          <h1 className="text-3xl font-bold tracking-tight">
-            This copy has no sign-in
+          <h1 className="text-balance text-3xl font-bold tracking-tight">
+            {'This copy has no sign\u2011in'}
           </h1>
           <p className="text-sm text-muted-foreground">{NO_SIGN_IN_NOTICE}</p>
         </div>
