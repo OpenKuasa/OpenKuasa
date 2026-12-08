@@ -5,7 +5,7 @@
 -- RM104.15 and RM74.40), and a rate moves with every sen inside a band while the
 -- schedule prints one figure for the whole band. Swept at every whole ringgit from
 -- RM1.00 to RM6,000.00, the employer first-category figure was wrong on 5,790 of
--- 6,000 points, up to RM0.90 either way (2,907 over and 2,883 under): RM299.01 and
+-- 6,000 points, up to RM0.90 either way (2,883 over and 2,907 under): RM299.01 and
 -- RM300.01 both gave 5.25 where the table says 4.35 and 6.15. The second category
 -- was wrong on 5,697 points, up to RM0.65.
 --
