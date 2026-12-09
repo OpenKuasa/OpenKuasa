@@ -72,6 +72,10 @@ beforeEach(() => {
   cookieJar.clear();
   vi.unstubAllEnvs();
   vi.stubEnv('AUTH_COOKIE_SECRET', 'unit-test-secret-of-at-least-32-chars');
+  // A server with a project: the reset path refuses everything when there is
+  // none, which `auth-reset-password-no-project.test.tsx` covers.
+  vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', 'https://proj.supabase.co');
+  vi.stubEnv('NEXT_PUBLIC_SUPABASE_ANON_KEY', 'anon-key');
 });
 
 test('a session that followed the recovery link can set a new password', async () => {
