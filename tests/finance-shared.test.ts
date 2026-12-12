@@ -23,7 +23,7 @@ import {
   paymentCount,
   sum,
   thousands,
-  todayUtc,
+  todayInMalaysia,
 } from '@/lib/finance/view-helpers';
 
 describe('what bills and invoices share', () => {
@@ -73,7 +73,7 @@ describe('what bills and invoices share', () => {
 describe('what the purchase and sales figures share', () => {
   it('is one definition: purchase-views.ts hands on the same helpers', () => {
     expect(purchaseViews.displayDate).toBe(displayDate);
-    expect(purchaseViews.todayUtc).toBe(todayUtc);
+    expect(purchaseViews.todayInMalaysia).toBe(todayInMalaysia);
     expect(purchaseViews.LATEST_ROWS).toBe(LATEST_ROWS);
     expect(LATEST_ROWS).toBe(10);
   });

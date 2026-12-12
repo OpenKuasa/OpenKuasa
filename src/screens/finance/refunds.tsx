@@ -13,7 +13,7 @@ import { listInvoices } from '@/lib/finance/invoices';
 import { listAccounts } from '@/lib/finance/money';
 import { listRefunds } from '@/lib/finance/refunds';
 import { refundsView } from '@/lib/finance/sales-followon-views';
-import { todayUtc } from '@/lib/finance/view-helpers';
+import { todayInMalaysia } from '@/lib/finance/view-helpers';
 import { createClient } from '@/lib/supabase/server';
 import { SAMPLE_INVOICES, SAMPLE_REFUNDS, SAMPLE_TODAY } from './sales-sample';
 
@@ -44,7 +44,7 @@ export default async function RefundsScreen() {
   return (
     <RefundsView
       rows={rows}
-      view={refundsView(rows, invoices, todayUtc())}
+      view={refundsView(rows, invoices, todayInMalaysia())}
       writer={canEdit ? { actions: ACTIONS, invoices, creditNotes, accounts } : undefined}
     />
   );

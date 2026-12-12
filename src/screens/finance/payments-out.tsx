@@ -11,7 +11,7 @@ import { getViewer, hasSupabaseEnv } from '@/lib/auth/viewer';
 import { listBills } from '@/lib/finance/bills';
 import { type PaymentMethod, type PaymentOutRow, listAccounts, listPaymentsOut } from '@/lib/finance/money';
 import { listPurchaseOrders } from '@/lib/finance/purchase-orders';
-import { paymentsView, todayUtc } from '@/lib/finance/purchase-views';
+import { paymentsView, todayInMalaysia } from '@/lib/finance/purchase-views';
 import { createClient } from '@/lib/supabase/server';
 
 /* ---- sample data (Rimba Ventures Sdn Bhd), shown when there is no database ---- */
@@ -96,7 +96,7 @@ export default async function PaymentsOutScreen() {
   return (
     <PaymentsView
       rows={rows}
-      view={paymentsView(rows, todayUtc())}
+      view={paymentsView(rows, todayInMalaysia())}
       writer={
         canEdit
           ? {

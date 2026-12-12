@@ -17,7 +17,7 @@ import { listContacts } from '@/lib/finance/contacts';
 import { listExpenseCategories } from '@/lib/finance/expenses';
 import { listAccounts, listPaymentsOut } from '@/lib/finance/money';
 import { listPurchaseOrders } from '@/lib/finance/purchase-orders';
-import { todayUtc } from '@/lib/finance/view-helpers';
+import { todayInMalaysia } from '@/lib/finance/view-helpers';
 import { orderNotesByVoucher, voucherAccess } from '@/lib/finance/voucher-form';
 import { voucherFiguresByVoucher } from '@/lib/finance/voucher-order-figures';
 import { createClient } from '@/lib/supabase/server';
@@ -69,7 +69,7 @@ export default async function PaymentVouchersScreen() {
   return (
     <PaymentVouchersView
       rows={rows}
-      today={todayUtc()}
+      today={todayInMalaysia()}
       writer={
         access.writer
           ? {

@@ -28,7 +28,7 @@ import { receiptModelId, workspaceKeyState } from '@/lib/finance/receipt-reader'
 import { receiptReadingPlan } from '@/lib/finance/receipt-reading';
 import { receiptsInboxView } from '@/lib/finance/receipt-views';
 import { listInboxReceipts } from '@/lib/finance/receipts';
-import { todayUtc } from '@/lib/finance/view-helpers';
+import { todayInMalaysia } from '@/lib/finance/view-helpers';
 import { createClient } from '@/lib/supabase/server';
 import { SAMPLE_INBOX_RECEIPTS } from './receipts-sample';
 import { SAMPLE_TODAY } from './sales-sample';
@@ -100,7 +100,7 @@ export default async function ReceiptsInboxScreen() {
     <ReceiptsInboxView
       rows={rows}
       view={receiptsInboxView(rows)}
-      today={todayUtc()}
+      today={todayInMalaysia()}
       linkOf={receiptLinkAction}
       documents={matchedDocuments(attached, expenses, bills)}
       writer={

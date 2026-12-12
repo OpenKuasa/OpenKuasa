@@ -16,7 +16,7 @@ import { listIncomeCategories } from '@/lib/finance/cash-receipts';
 import { listContacts } from '@/lib/finance/contacts';
 import { listInvoices } from '@/lib/finance/invoices';
 import { listAccounts, listPaymentsIn } from '@/lib/finance/money';
-import { todayUtc } from '@/lib/finance/view-helpers';
+import { todayInMalaysia } from '@/lib/finance/view-helpers';
 import { createClient } from '@/lib/supabase/server';
 import { SAMPLE_CASH_RECEIPTS } from './cash-book-sample';
 import { SAMPLE_TODAY } from './sales-sample';
@@ -58,7 +58,7 @@ export default async function CashReceiptsScreen() {
   return (
     <CashReceiptsView
       rows={rows}
-      today={todayUtc()}
+      today={todayInMalaysia()}
       writer={
         canEdit
           ? {

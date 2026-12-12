@@ -5,7 +5,7 @@ import { getViewer, hasSupabaseEnv } from '@/lib/auth/viewer';
 import { listInvoices } from '@/lib/finance/invoices';
 import { listAccounts, listPaymentsIn } from '@/lib/finance/money';
 import { paymentsInView } from '@/lib/finance/sales-views';
-import { todayUtc } from '@/lib/finance/view-helpers';
+import { todayInMalaysia } from '@/lib/finance/view-helpers';
 import { createClient } from '@/lib/supabase/server';
 import { SAMPLE_PAYMENTS_IN, SAMPLE_TODAY } from './sales-sample';
 
@@ -34,7 +34,7 @@ export default async function PaymentsInScreen() {
   return (
     <PaymentsInView
       rows={rows}
-      view={paymentsInView(rows, todayUtc())}
+      view={paymentsInView(rows, todayInMalaysia())}
       writer={canEdit ? { actions: ACTIONS, invoices, accounts } : undefined}
     />
   );

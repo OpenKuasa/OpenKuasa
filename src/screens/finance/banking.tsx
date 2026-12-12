@@ -14,7 +14,7 @@ import { listBankAccounts, listBankTransactions } from '@/lib/finance/banking';
 import { malaysiaClock } from '@/lib/finance/fx-dates';
 import { workspaceUsesForeignCurrency } from '@/lib/finance/fx-card-gate';
 import { type FxLatestRate, listLatestFxRates } from '@/lib/finance/fx-rates';
-import { todayUtc } from '@/lib/finance/view-helpers';
+import { todayInMalaysia } from '@/lib/finance/view-helpers';
 import { createClient } from '@/lib/supabase/server';
 import { SAMPLE_BANK_ACCOUNTS, SAMPLE_BANK_TRANSACTIONS } from './banking-sample';
 import { SAMPLE_TODAY } from './sales-sample';
@@ -63,7 +63,7 @@ export default async function BankingScreen() {
     <BankingView
       accounts={accounts}
       rows={rows}
-      today={todayUtc()}
+      today={todayInMalaysia()}
       fxRates={fxRates}
       fxToday={malaysiaClock(new Date()).date}
       writer={

@@ -4,7 +4,7 @@ import { type LedgerAccount, listLedgerAccounts, listLedgerLines } from '@/lib/f
 import { cashMovements, countUnassigned, monthlyTotals, openPayables, openReceivables, type OpenDocument } from '@/lib/finance/reports';
 import { listOpenBills, listOpenInvoices, readFxBooks } from '@/lib/finance/reports-data';
 import { financeSettingsOrDefault } from '@/lib/finance/settings';
-import { todayUtc } from '@/lib/finance/view-helpers';
+import { todayInMalaysia } from '@/lib/finance/view-helpers';
 import { createClient } from '@/lib/supabase/server';
 import { SAMPLE_LEDGER_ACCOUNTS, SAMPLE_LEDGER_LINES, SAMPLE_PAYABLES, SAMPLE_RECEIVABLES } from './ledger-sample';
 import { SAMPLE_TODAY } from './sales-sample';
@@ -70,7 +70,7 @@ export default async function ReportsScreen() {
       payables={payables}
       unassigned={unassigned}
       fxBooks={fxBooks}
-      today={todayUtc()}
+      today={todayInMalaysia()}
       yearEndMonth={settings.yearEndMonth}
     />
   );

@@ -51,7 +51,7 @@ import {
   readableReceiptType,
 } from '@/lib/finance/receipt-reading';
 import { type FinResult, type FinanceWriteContext, NOT_ALLOWED, pgCode } from '@/lib/finance/result';
-import { todayUtc } from '@/lib/finance/view-helpers';
+import { todayInMalaysia } from '@/lib/finance/view-helpers';
 import { createClient } from '@/lib/supabase/server';
 import { serviceClient } from '@/lib/supabase/service';
 
@@ -305,7 +305,7 @@ export async function readReceiptAction(input: unknown): Promise<FinResult<Recei
     modelId,
     bytes,
     mediaType: file.type,
-    today: todayUtc(),
+    today: todayInMalaysia(),
     categoryNames: offeredCategoryNames(categories),
   });
   // The provider turned the key away: the receipt was not found unreadable, so nothing is written about it.

@@ -19,7 +19,7 @@ import { expensesScreenPlan } from '@/lib/finance/expense-form';
 import { listExpenseCategories, listExpenses } from '@/lib/finance/expenses';
 import { listRinggitAccounts } from '@/lib/finance/money';
 import { attachedReceiptsOrNone, listAttachedReceipts, receiptsByDocument } from '@/lib/finance/receipt-match';
-import { todayUtc } from '@/lib/finance/view-helpers';
+import { todayInMalaysia } from '@/lib/finance/view-helpers';
 import { noteCountsFor } from '@/lib/finance/agent/notes';
 import { createClient } from '@/lib/supabase/server';
 import { SAMPLE_EXPENSES } from './cash-book-sample';
@@ -76,7 +76,7 @@ export default async function ExpensesScreen() {
   return (
     <ExpensesView
       rows={rows}
-      today={todayUtc()}
+      today={todayInMalaysia()}
       agentNotes={agentNotes}
       receipts={receiptsByDocument(attached)}
       receiptLinkOf={receiptLinkAction}

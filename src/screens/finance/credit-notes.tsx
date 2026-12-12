@@ -15,7 +15,7 @@ import { listInvoices } from '@/lib/finance/invoices';
 import { listAccounts } from '@/lib/finance/money';
 import { listRefunds } from '@/lib/finance/refunds';
 import { creditNotesView } from '@/lib/finance/sales-followon-views';
-import { todayUtc } from '@/lib/finance/view-helpers';
+import { todayInMalaysia } from '@/lib/finance/view-helpers';
 import { createClient } from '@/lib/supabase/server';
 import { SAMPLE_CREDIT_NOTES, SAMPLE_TODAY } from './sales-sample';
 
@@ -48,7 +48,7 @@ export default async function CreditNotesScreen() {
   return (
     <CreditNotesView
       rows={rows}
-      view={creditNotesView(rows, todayUtc())}
+      view={creditNotesView(rows, todayInMalaysia())}
       writer={canEdit ? { actions: ACTIONS, invoices, refunds, accounts } : undefined}
     />
   );

@@ -15,7 +15,7 @@ import { listPaymentsOut } from '@/lib/finance/money';
 import { heldByBill } from '@/lib/finance/payment-form';
 import { supplierCreditView } from '@/lib/finance/supplier-credit-note-form';
 import { listSupplierCreditNotes } from '@/lib/finance/supplier-credit-notes';
-import { todayUtc } from '@/lib/finance/view-helpers';
+import { todayInMalaysia } from '@/lib/finance/view-helpers';
 import { createClient } from '@/lib/supabase/server';
 import { SAMPLE_TODAY } from './sales-sample';
 import { SAMPLE_SUPPLIER_CREDITS } from './supplier-credit-sample';
@@ -52,7 +52,7 @@ export default async function SupplierCreditNotesScreen() {
   return (
     <SupplierCreditNotesView
       rows={rows}
-      view={supplierCreditView(rows, todayUtc())}
+      view={supplierCreditView(rows, todayInMalaysia())}
       writer={canEdit ? { actions: ACTIONS, canSignOff: can(viewer.role, 'sign-off-finance'), bills, held: heldByBill(payments) } : undefined}
     />
   );

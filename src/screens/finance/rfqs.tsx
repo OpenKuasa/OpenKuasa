@@ -19,7 +19,7 @@ import { getViewer, hasSupabaseEnv } from '@/lib/auth/viewer';
 import { listContacts } from '@/lib/finance/contacts';
 import { listProducts } from '@/lib/finance/products';
 import { listRfqs } from '@/lib/finance/rfqs';
-import { todayUtc } from '@/lib/finance/view-helpers';
+import { todayInMalaysia } from '@/lib/finance/view-helpers';
 import { createClient } from '@/lib/supabase/server';
 import { SAMPLE_RFQS } from './purchases-sample';
 import { SAMPLE_TODAY } from './sales-sample';
@@ -56,7 +56,7 @@ export default async function RfqsScreen() {
   return (
     <RfqsView
       rows={rows}
-      today={todayUtc()}
+      today={todayInMalaysia()}
       writer={
         canEdit
           ? {
