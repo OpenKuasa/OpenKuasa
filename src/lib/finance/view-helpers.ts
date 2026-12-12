@@ -42,10 +42,14 @@ export function displayDate(iso: string): string {
   return `${d} ${MONTHS[Number(m) - 1]} ${y}`;
 }
 
-/** Today's date in UTC, the date the database uses to decide what is overdue. */
-export function todayUtc(): string {
-  return new Date().toISOString().slice(0, 10);
-}
+/**
+ * Today's date in Malaysia, the day a screen's figures are counted from: Malaysia is UTC+8 all year, so the UTC
+ * day is still yesterday until 08:00 there and a figure read at 07:00 on the 1st would count the month that just
+ * closed. Re-exported from `@/lib/people/dates`, which the finance code already takes its days from, so the rule
+ * keeps one definition. A row's own status (Sent, Overdue) is not worked out here: the database sends it on the
+ * row, so only the calendar figures and the periods a person picks are anchored to this day.
+ */
+export { todayInMalaysia } from '@/lib/people/dates';
 
 export function addDays(iso: string, days: number): string {
   const d = new Date(`${iso}T00:00:00Z`);

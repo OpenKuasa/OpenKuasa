@@ -22,7 +22,7 @@ import { heldByBill } from '@/lib/finance/payment-form';
 import { listPurchaseOrders } from '@/lib/finance/purchase-orders';
 import { listProducts } from '@/lib/finance/products';
 import { attachedReceiptsOrNone, listAttachedReceipts, receiptsByDocument } from '@/lib/finance/receipt-match';
-import { billsView, todayUtc } from '@/lib/finance/purchase-views';
+import { billsView, todayInMalaysia } from '@/lib/finance/purchase-views';
 import { listOpenSupplierCredit, listSupplierCreditNotes, openCreditBySupplier, supplierCreditNotesOrNone } from '@/lib/finance/supplier-credit-notes';
 import { noteCountsFor } from '@/lib/finance/agent/notes';
 import { createClient } from '@/lib/supabase/server';
@@ -153,7 +153,7 @@ export default async function SupplierBillsScreen() {
   return (
     <BillsView
       rows={rows}
-      view={billsView(rows, payments, todayUtc())}
+      view={billsView(rows, payments, todayInMalaysia())}
       agentNotes={agentNotes}
       // Worked out here for everyone: a viewer has no payment rows in the browser, but still sees what is scheduled.
       held={heldByBill(payments)}

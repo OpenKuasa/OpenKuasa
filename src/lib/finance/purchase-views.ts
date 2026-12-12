@@ -28,7 +28,7 @@ import {
 } from './view-helpers';
 
 // Defined in view-helpers.ts, which the sales screens share; exported from here for this module's existing importers.
-export { LATEST_ROWS, type Stat, displayDate, todayUtc } from './view-helpers';
+export { LATEST_ROWS, type Stat, displayDate, todayInMalaysia } from './view-helpers';
 
 export type BillsViewData = {
   stats: Stat[];

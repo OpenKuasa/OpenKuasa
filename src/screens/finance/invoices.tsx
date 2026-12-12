@@ -22,7 +22,7 @@ import { listAccounts, listPaymentsIn } from '@/lib/finance/money';
 import { listProducts } from '@/lib/finance/products';
 import { listRefunds } from '@/lib/finance/refunds';
 import { invoicesView } from '@/lib/finance/sales-views';
-import { todayUtc } from '@/lib/finance/view-helpers';
+import { todayInMalaysia } from '@/lib/finance/view-helpers';
 import { noteCountsFor } from '@/lib/finance/agent/notes';
 import { createClient } from '@/lib/supabase/server';
 import { SAMPLE_INVOICES, SAMPLE_PAYMENTS_IN, SAMPLE_TODAY } from './sales-sample';
@@ -83,7 +83,7 @@ export default async function InvoicesScreen() {
     <InvoicesView
       rows={rows}
       agentNotes={agentNotes}
-      view={invoicesView(rows, payments, todayUtc())}
+      view={invoicesView(rows, payments, todayInMalaysia())}
       writer={
         canEdit
           ? {

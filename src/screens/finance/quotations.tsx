@@ -16,7 +16,7 @@ import { listContacts } from '@/lib/finance/contacts';
 import { listProducts } from '@/lib/finance/products';
 import { listQuotations } from '@/lib/finance/quotations';
 import { quotationsView } from '@/lib/finance/sales-followon-views';
-import { todayUtc } from '@/lib/finance/view-helpers';
+import { todayInMalaysia } from '@/lib/finance/view-helpers';
 import { noteCountsFor } from '@/lib/finance/agent/notes';
 import { createClient } from '@/lib/supabase/server';
 import { SAMPLE_QUOTATIONS, SAMPLE_TODAY } from './sales-sample';
@@ -52,7 +52,7 @@ export default async function QuotationsScreen() {
     <QuotationsView
       rows={rows}
       agentNotes={agentNotes}
-      view={quotationsView(rows, todayUtc())}
+      view={quotationsView(rows, todayInMalaysia())}
       writer={
         canEdit
           ? {

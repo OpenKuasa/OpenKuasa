@@ -26,8 +26,8 @@ export function isRealDate(value: string): boolean {
   return !Number.isNaN(time) && iso(time) === value;
 }
 
-/** Today's date in Kuala Lumpur. */
-export function todayInMalaysia(now: Date): string {
+/** Today's date in Kuala Lumpur; an instant falls back on the server's clock when none is given. */
+export function todayInMalaysia(now: Date = new Date()): string {
   return iso(now.getTime() + MALAYSIA_OFFSET);
 }
 

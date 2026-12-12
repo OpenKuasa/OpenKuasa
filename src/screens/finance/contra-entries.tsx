@@ -16,7 +16,7 @@ import { listInvoices } from '@/lib/finance/invoices';
 import { listPaymentsIn, listPaymentsOut } from '@/lib/finance/money';
 import { payableBills } from '@/lib/finance/payment-form';
 import { receivableInvoices } from '@/lib/finance/receipt-form';
-import { todayUtc } from '@/lib/finance/view-helpers';
+import { todayInMalaysia } from '@/lib/finance/view-helpers';
 import { createClient } from '@/lib/supabase/server';
 import { SAMPLE_CONTRAS } from './contra-sample';
 import { SAMPLE_TODAY } from './sales-sample';
@@ -55,7 +55,7 @@ export default async function ContraEntriesScreen() {
   return (
     <ContrasView
       rows={rows}
-      today={todayUtc()}
+      today={todayInMalaysia()}
       writer={
         canSignOff
           ? {
