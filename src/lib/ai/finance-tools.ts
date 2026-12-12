@@ -107,6 +107,7 @@ import {
   voidPaymentIn,
 } from '@/lib/finance/money';
 import { listContras } from '@/lib/finance/contras';
+import { todayInMalaysia } from '@/lib/people/dates';
 import {
   getJournal,
   journalIdInput,
@@ -237,7 +238,10 @@ export function createBendaharaTools(access: FinanceAccess) {
   // Report assembly mirrors src/screens/finance/reports.tsx; the tools return the library's
   // statement objects verbatim, so the chat can never disagree with the Reports screen.
   const reportAccounts = (accounts: LedgerAccount[]) => accounts.map(({ id, code, name, type }) => ({ id, code, name, type }));
-  const todayIso = () => new Date().toISOString().slice(0, 10);
+  // The day the assistant thinks it is: the Malaysian day, not the UTC one. Malaysia is UTC+8, so for the first eight
+  // hours of every Malaysian day the UTC day is still yesterday, and "this month" answered on the 1st would be the
+  // month that just closed.
+  const todayIso = () => todayInMalaysia(new Date());
   const periodInput = z.object({
     period: z
       .enum(['this_month', 'last_month', 'this_quarter', 'this_year', 'last_year', 'all_time'])
