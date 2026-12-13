@@ -81,7 +81,7 @@ import { reapStaleRuns, startRefusal, type StartRefusal } from '@/lib/agents/run
 import { RunInProgressError, WEEKLY_STUDIO } from '@/lib/agents/types';
 import { createSupabaseReachData, getReachData } from '@/lib/reach/supabase';
 import { FORM_MESSAGES } from '@/lib/reach/forms';
-import { leadsToCsv } from '@/lib/reach/csv';
+import { leadsCsvFileName, leadsToCsv } from '@/lib/reach/csv';
 import type { FormSubmission } from '@/lib/reach/types';
 import type { ReportRange } from '@/lib/reach/reports';
 import type { ZodType } from 'zod';
@@ -424,6 +424,5 @@ export async function exportLeadsCsv(
   const leads = await (await getReachData(supabase)).listLeads();
   const cutoff = Date.now() - days * 86_400_000;
   const inRange = leads.filter((l) => new Date(l.created_at).getTime() >= cutoff);
-  const stamp = new Date().toISOString().slice(0, 10);
-  return { ok: true, filename: `leads-${range}-${stamp}.csv`, csv: leadsToCsv(inRange) };
+  return { ok: true, filename: leadsCsvFileName(range), csv: leadsToCsv(inRange) };
 }
