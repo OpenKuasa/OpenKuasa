@@ -8,6 +8,7 @@ import {
   type Appointment,
   type AppointmentStatus,
 } from '@/lib/reach/types';
+import { fromMalaysiaWallClock, toMalaysiaWallClock } from '@/lib/reach/appointment-time';
 import {
   createAppointmentAction,
   deleteAppointmentAction,
@@ -61,14 +62,6 @@ function formatWhen(iso: string): string {
         minute: '2-digit',
         timeZone: 'Asia/Kuala_Lumpur',
       });
-}
-
-/** ISO (UTC) -> `YYYY-MM-DDTHH:mm` in local time, as a datetime-local input wants. */
-function toDatetimeLocalValue(iso: string): string {
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return '';
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
 export function AppointmentsTable({
@@ -312,7 +305,7 @@ function AppointmentForm({
 }) {
   const [contactName, setContactName] = useState(initial?.contact_name ?? '');
   const [kind, setKind] = useState(initial?.kind ?? '');
-  const [when, setWhen] = useState(initial ? toDatetimeLocalValue(initial.scheduled_at) : '');
+  const [when, setWhen] = useState(initial ? toMalaysiaWallClock(initial.scheduled_at) : '');
   const [via, setVia] = useState(initial?.via ?? '');
   const [status, setStatus] = useState<AppointmentStatus>(initial?.status ?? 'scheduled');
   const [localError, setLocalError] = useState<string | null>(null);
@@ -322,8 +315,9 @@ function AppointmentForm({
       className="space-y-3"
       onSubmit={(e) => {
         e.preventDefault();
-        const date = new Date(when);
-        if (!when || Number.isNaN(date.getTime())) {
+        // The pick is wall-clock text with no zone: it names a time in Malaysia, where the screens print it.
+        const scheduledAt = fromMalaysiaWallClock(when);
+        if (!scheduledAt) {
           setLocalError('Pick a valid date and time.');
           return;
         }
@@ -331,8 +325,7 @@ function AppointmentForm({
         onSubmit({
           contact_name: contactName,
           kind,
-          // datetime-local is zoneless local time; the server wants a Z-suffixed ISO string.
-          scheduled_at: date.toISOString(),
+          scheduled_at: scheduledAt,
           // Blank is omitted: the schema rejects '' (only undefined skips .optional()).
           via: via.trim() || undefined,
           status,
