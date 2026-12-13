@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { CrmContactFormError } from '@/lib/crm/contacts';
+import { klDay } from '@/lib/crm/deal-stats';
 
 /** A reminder to get back to a contact, as the screen shows it. */
 export type CrmFollowUp = {
@@ -8,7 +9,7 @@ export type CrmFollowUp = {
   title: string;
   /** Formatted for display, e.g. '12 Oct 2026'; null when no due date. */
   due: string | null;
-  /** True when the due date is before today (UTC date comparison). */
+  /** True when the due date is before today in Kuala Lumpur. */
   overdue: boolean;
 };
 
@@ -67,11 +68,6 @@ function formatDate(value: Date) {
     year: 'numeric',
     timeZone: 'UTC',
   }).format(value);
-}
-
-/** Midnight UTC of the date `value` falls on. */
-function utcDay(value: Date) {
-  return Date.UTC(value.getUTCFullYear(), value.getUTCMonth(), value.getUTCDate());
 }
 
 /** Reads `contactId` (UUID), `title` (required, trimmed, max 200 chars) and `dueDate` (optional, `YYYY-MM-DD`). */
@@ -165,17 +161,20 @@ export async function listOpenFollowUps(
 
   if (error) throw error;
 
-  const today = utcDay(now);
+  const today = klDay(now);
   const byContact: Record<string, CrmFollowUp[]> = {};
 
   for (const row of (data ?? []) as unknown as CrmFollowUpRow[]) {
     const dueAt = row.due_at ? new Date(row.due_at) : null;
+    // Every writer stores the chosen day at midnight UTC, so its date part is the
+    // day the person picked. Dates as text compare in order.
+    const dueDay = dueAt ? dueAt.toISOString().slice(0, 10) : null;
     (byContact[row.contact_id] ??= []).push({
       id: row.id,
       contactId: row.contact_id,
       title: row.title,
       due: dueAt ? formatDate(dueAt) : null,
-      overdue: dueAt ? utcDay(dueAt) < today : false,
+      overdue: dueDay !== null && dueDay < today,
     });
   }
   return byContact;
