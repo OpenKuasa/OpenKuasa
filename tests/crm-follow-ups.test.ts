@@ -268,7 +268,8 @@ describe('listOpenFollowUps', () => {
       error: null,
     });
 
-    const result = await listOpenFollowUps(client, ORG_ID, 200, NOW);
+    // 23:59 on 10 October in Kuala Lumpur, so 10 October is still today there.
+    const result = await listOpenFollowUps(client, ORG_ID, 200, new Date('2026-10-10T15:59:00.000Z'));
 
     expect(result).toEqual({
       [CONTACT_ID]: [
@@ -283,7 +284,7 @@ describe('listOpenFollowUps', () => {
     });
   });
 
-  test('compares dates in UTC, not the instant', async () => {
+  test('compares the day, not the instant', async () => {
     const { client } = createClient({
       data: [{ id: 'f-1', contact_id: CONTACT_ID, title: 'Call back', due_at: '2026-10-10T00:00:00.000Z' }],
       error: null,
@@ -294,6 +295,24 @@ describe('listOpenFollowUps', () => {
 
     expect(early[CONTACT_ID][0].overdue).toBe(false);
     expect(nextDay[CONTACT_ID][0].overdue).toBe(true);
+  });
+
+  test('flags yesterday as overdue from midnight in Kuala Lumpur, not eight hours later', async () => {
+    const { client } = createClient({
+      data: [{ id: 'f-1', contact_id: CONTACT_ID, title: 'Call back', due_at: '2026-10-10T00:00:00.000Z' }],
+      error: null,
+    });
+
+    // 01:00 on 11 October in Kuala Lumpur is still 10 October in UTC, and the
+    // dashboard already counts that follow-up as overdue at this hour.
+    const justAfterMidnight = await listOpenFollowUps(
+      client,
+      ORG_ID,
+      200,
+      new Date('2026-10-10T17:00:00.000Z'),
+    );
+
+    expect(justAfterMidnight[CONTACT_ID][0].overdue).toBe(true);
   });
 
   test('throws when the query fails', async () => {
