@@ -287,6 +287,21 @@ describe('saving a broadcast', () => {
     ).toMatchObject({ status: 'sent', sentDay: '2026-10-13', sentCount: 41, failedCount: 2 });
   });
 
+  it('dates a draft changed after midnight in Malaysia by that day, as a sent one is', () => {
+    // 17:30 UTC on the 12th is 1:30 am on the 13th in Kuala Lumpur.
+    expect(
+      mapBroadcast({
+        id: ID,
+        name: 'Raya promo',
+        subject: 'Diskaun Raya',
+        body: 'Hi',
+        audience_statuses: [],
+        audience_tags: [],
+        updated_at: '2026-10-12T17:30:00.000Z',
+      }),
+    ).toMatchObject({ updatedDay: '2026-10-13' });
+  });
+
   it('leaves out an address that has unsubscribed, however it is written on the contact', () => {
     const recipients = audienceFor(
       [contact({ name: 'Stays', email: 'stays@example.com' }), contact({ name: 'Out', email: ' OUT@Example.com ' })],

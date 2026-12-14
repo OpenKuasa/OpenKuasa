@@ -7,6 +7,7 @@
  * balance, the chart and the gauge are all built from posted rows.
  */
 import type { BankAccountRow, BankTransactionKind, BankTransactionRow } from './banking';
+import { malaysiaDate } from '@/lib/people/dates';
 import { BASE_CURRENCY } from './currencies';
 import { toCsv } from './csv';
 import { money, rm } from './format';
@@ -135,7 +136,7 @@ export type BankingViewData = {
 function statementNote(account: BankAccountRow): string {
   if (account.kind === 'cash') return 'Cash account';
   if (!account.last_import_at) return 'No statement yet';
-  const imported = `Last import ${displayDate(account.last_import_at.slice(0, 10))}`;
+  const imported = `Last import ${displayDate(malaysiaDate(account.last_import_at))}`;
   return account.unmatched_lines ? `${imported} · ${account.unmatched_lines} to match` : imported;
 }
 

@@ -231,6 +231,7 @@ describe('inboxReceiptsCsv', () => {
   it('writes one line per receipt, amounts as numbers and unread cells empty', () => {
     const csv = inboxReceiptsCsv([
       onExpense({ file_name: 'IMG_0042.JPG', vendor: 'Shell, Bangsar', receipt_date: '2026-10-03', amount: 142.5, sst_amount: 8.07 }),
+      // 23:59 UTC on the 2nd is 07:59 on the 3rd in Kuala Lumpur, the day it was uploaded.
       row({ file_name: 'scan.pdf', mime_type: 'application/pdf', created_at: '2026-10-02T23:59:00+00:00' }),
       row({ file_name: 'a.jpg', vendor: 'Shell', amount: 10, extracted_at: '2026-10-03T09:12:05+00:00' }),
       row({ file_name: 'b.jpg', extraction_failed: true }),
@@ -238,7 +239,7 @@ describe('inboxReceiptsCsv', () => {
     expect(csv).toBe(
       `${CSV_BOM}Uploaded,File,Type,Vendor,Receipt date,Amount,SST,Status,Matched to,Read by AI\r\n` +
         '2026-10-03,IMG_0042.JPG,JPG,"Shell, Bangsar",2026-10-03,142.5,8.07,Matched,Expense · Travel,\r\n' +
-        '2026-10-02,scan.pdf,PDF,,,,,To review,,\r\n' +
+        '2026-10-03,scan.pdf,PDF,,,,,To review,,\r\n' +
         '2026-10-03,a.jpg,JPG,Shell,,10,,To review,,yes\r\n' +
         '2026-10-03,b.jpg,JPG,,,,,To review,,could not be read\r\n',
     );

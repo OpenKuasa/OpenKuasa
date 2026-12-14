@@ -4,6 +4,7 @@
  * use it. Nothing here depends on today's date.
  */
 import type { Slice } from '@/components/charts';
+import { malaysiaDate } from '@/lib/people/dates';
 import { toCsv } from './csv';
 import { rm } from './format';
 import type { InboxReceiptRow, InboxReceiptStatus, InboxReceiptType } from './receipts';
@@ -133,7 +134,7 @@ export function inboxReceiptsCsv(rows: InboxReceiptRow[]): string {
   return toCsv(
     ['Uploaded', 'File', 'Type', 'Vendor', 'Receipt date', 'Amount', 'SST', 'Status', 'Matched to', 'Read by AI'],
     rows.map((r) => [
-      r.created_at.slice(0, 10),
+      malaysiaDate(r.created_at),
       r.file_name,
       INBOX_TYPE_LABELS[r.mime_type],
       r.vendor,
