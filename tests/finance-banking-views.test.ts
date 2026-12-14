@@ -216,6 +216,11 @@ describe('bankingView', () => {
     const kept = bankingView([account('old', { active: false, balance: 12, last_import_at: '2026-01-02T00:00:00Z' })], [], TODAY);
     expect(kept.tiles).toEqual([{ id: 'old', name: 'Savings', kind: 'bank', balance: 'RM 12.00', note: 'Last import 02 Jan 2026' }]);
   });
+  it('dates a statement imported after midnight in Malaysia by the day there', () => {
+    // 17:00 UTC on the 7th is 1:00 am on the 8th in Kuala Lumpur.
+    const view = bankingView([account('bank', { balance: 10, last_import_at: '2026-10-07T17:00:00Z' })], [], TODAY);
+    expect(view.tiles[0].note).toBe('Last import 08 Oct 2026');
+  });
   it('draws the total at the end of each of the last eight months by taking later movements back out', () => {
     expect(view.trend.map((m) => m.label)).toEqual(['Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct']);
     // Today 15,500.50. October moved +2000 -500 +40 = +1540: September ended on 13,960.50.

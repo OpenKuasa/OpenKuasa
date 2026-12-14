@@ -298,7 +298,7 @@ export function mapBroadcast(row: BroadcastRow): Broadcast {
     },
     status,
     revision: row.revision ?? 1,
-    updatedDay: row.updated_at.slice(0, 10),
+    updatedDay: klDayOf(row.updated_at),
     sentDay: row.sent_at ? klDayOf(row.sent_at) : null,
     sentCount: row.sent_count ?? 0,
     failedCount: row.failed_count ?? 0,
