@@ -14,3 +14,10 @@ minimumReleaseAgeExclude:
   - '@next/swc-win32-x64-msvc@16.4.1'
   - eslint-config-next@16.4.1
   - next@16.4.1
+
+overrides:
+  cross-spawn: 7.1.2
+  undici: 7.30.5
+  body-parser: 2.4.0
+  hono: 4.13.26
+  fast-uri: 3.1.9
