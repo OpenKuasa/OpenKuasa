@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { describe, expect, test, vi } from 'vitest';
-import { listCrmContacts } from '@/lib/crm/contacts';
+import { listCrmContacts, mapCrmContact } from '@/lib/crm/contacts';
 
 type Result = { data: unknown[] | null; count?: number | null; error: unknown };
 
@@ -217,5 +217,14 @@ describe('listCrmContacts', () => {
       total: 0,
       contacts: [],
     });
+  });
+});
+
+describe('mapCrmContact last interaction', () => {
+  test("dates a contact's last interaction by the Kuala Lumpur day it happened", () => {
+    // 20:00 UTC on 9 Oct is 04:00 on 10 Oct in Kuala Lumpur.
+    const contact = mapCrmContact({ ...ROW, last_interaction_at: '2026-10-09T20:00:00.000Z' });
+
+    expect(contact.lastInteraction).toBe('10 Oct 2026');
   });
 });
