@@ -263,3 +263,12 @@ describe('listCrmDealContacts', () => {
     await expect(listCrmDealContacts(client, 'org-1')).rejects.toBe(failure);
   });
 });
+
+describe('mapCrmDeal last touch', () => {
+  test("dates a deal's last touch by the Kuala Lumpur day it happened", () => {
+    // 20:00 UTC on 9 Oct is 04:00 on 10 Oct in Kuala Lumpur.
+    const deal = mapCrmDeal({ ...ROW, last_activity_at: '2026-10-09T20:00:00.000Z' });
+
+    expect(deal.lastTouch).toBe('10 Oct 2026');
+  });
+});

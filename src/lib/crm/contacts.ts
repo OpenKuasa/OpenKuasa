@@ -155,7 +155,7 @@ function formatDate(value: string | null) {
     day: 'numeric',
     month: 'short',
     year: 'numeric',
-    timeZone: 'UTC',
+    timeZone: 'Asia/Kuala_Lumpur',
   }).format(new Date(value));
 }
 
