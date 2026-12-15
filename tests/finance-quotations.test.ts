@@ -12,6 +12,7 @@ import {
   saveQuotationInput,
   sendQuotation,
 } from '@/lib/finance/quotations';
+import { quotationsView } from '@/lib/finance/sales-followon-views';
 import { fakeFinance } from './setup/fake-finance';
 
 const ID = '33333333-3333-4333-8333-333333333333';
@@ -80,12 +81,22 @@ describe('quotation reads', () => {
       range: [0, QUOTATION_PAGE_SIZE - 1],
     });
   });
-  it('gives the day a quotation was accepted as a UTC date, and the invoice made from it', async () => {
+  it('gives the day a quotation was accepted in Kuala Lumpur, and the invoice made from it', async () => {
+    // 23:30 UTC on 8 October is 07:30 on 9 October in Kuala Lumpur.
     const accepted = row(2, { display_status: 'accepted', accepted_at: '2026-10-08T23:30:00+00:00', invoice_id: INVOICE, invoice_no: null });
     const { ctx } = fakeFinance({ data: [accepted], error: null });
     expect(await listQuotations(ctx)).toEqual([
-      read(2, { display_status: 'accepted', accepted_on: '2026-10-08', invoice_id: INVOICE, invoice_no: null }),
+      read(2, { display_status: 'accepted', accepted_on: '2026-10-09', invoice_id: INVOICE, invoice_no: null }),
     ]);
+  });
+  it('counts an acceptance from just after midnight in Kuala Lumpur in that month’s accepted figure', async () => {
+    // 16:30 UTC on 30 November is 00:30 on 1 December in Kuala Lumpur.
+    const accepted = row(3, { display_status: 'accepted', total: '12000.00', accepted_at: '2026-11-30T16:30:00+00:00' });
+    const { ctx } = fakeFinance({ data: [accepted], error: null });
+    const rows = await listQuotations(ctx);
+    expect(rows[0].accepted_on).toBe('2026-12-01');
+    const view = quotationsView(rows, '2026-12-01');
+    expect(view.stats.find((stat) => stat.label === 'Accepted (MTD)')?.delta).toBe('1 quotation');
   });
   it('reads on past a full page, so a long book is never cut short', async () => {
     const full = Array.from({ length: QUOTATION_PAGE_SIZE }, (_, n) => row(n));

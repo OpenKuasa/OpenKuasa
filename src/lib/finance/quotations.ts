@@ -13,6 +13,7 @@
  * rate for the invoice's own date (stage 3a), not at the quotation's rate.
  */
 import { z } from 'zod';
+import { malaysiaDate } from '@/lib/people/dates';
 import { DOC_DISCOUNT_LEAVES_NOTHING, docDiscountLeavesNothing } from './bill-math';
 import { BASE_CURRENCY, isDocumentCurrency } from './currencies';
 import { CURRENCY_MESSAGES, wholeUnitsError } from './document-currency';
@@ -206,7 +207,7 @@ export type QuotationListRow = {
   valid_until: string;
   total: number;
   display_status: QuotationDisplayStatus;
-  /** The UTC date an accepted quotation was accepted on; null for every other status. */
+  /** The date in Kuala Lumpur an accepted quotation was accepted on; null for every other status. */
   accepted_on: string | null;
   /** The invoice made from this quotation, if one stands: a void invoice does not count. */
   invoice_id: string | null;
@@ -261,8 +262,8 @@ function toListRow(row: Record<string, unknown>): QuotationListRow {
   return {
     ...(rest as unknown as QuotationListRow),
     total: Number(row.total),
-    // A timestamp such as 2026-10-08T03:15:00+00:00: the database answers in UTC, so its first ten characters are the UTC date.
-    accepted_on: typeof accepted_at === 'string' ? accepted_at.slice(0, 10) : null,
+    // A timestamp such as 2026-10-08T23:30:00+00:00: the day it fell on in Kuala Lumpur, which is already 9 October there.
+    accepted_on: typeof accepted_at === 'string' ? malaysiaDate(accepted_at) || null : null,
     invoice_id: (row.invoice_id as string | null) ?? null,
     invoice_no: (row.invoice_no as string | null) ?? null,
     currency: (row.currency as string | undefined) ?? BASE_CURRENCY,
