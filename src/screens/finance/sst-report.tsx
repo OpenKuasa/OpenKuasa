@@ -131,8 +131,11 @@ function notesOf(ret: SstReturn): string[] {
 
 function basisNote(type: SstReturn['type'], settings: SstSettings): string {
   if (type === 'sales') return 'Sales tax is counted when the goods are sold, by the invoice date.';
+  // The ledger credits SST Payable when an invoice is posted whatever basis the workspace files on
+  // (finance_ledger_lines), so on payment basis its balance runs ahead of this return's item 12. Say so,
+  // since the number people would match item 12 against is the one in Reports.
   return settings.service_tax_basis === 'payment'
-    ? 'Service tax is counted when the payment is received (payment basis), less any credit note issued since.'
+    ? 'Service tax is counted when the payment is received (payment basis), less any credit note issued since. The SST Payable account in Reports is credited when the invoice is posted, so its balance is not item 12 on a payment-basis return.'
     : 'Service tax is counted when the invoice is issued (invoice basis, approved by Customs).';
 }
 
