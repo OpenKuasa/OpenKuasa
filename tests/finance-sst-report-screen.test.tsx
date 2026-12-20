@@ -188,6 +188,17 @@ describe('the SST Report return (#222 stage 2)', () => {
     expect(text).toContain('1 Jul – 31 Aug 2026');
   });
 
+  it('says on a payment-basis service return that the ledger counts SST at the invoice, so its balance is not item 12', async () => {
+    state.settings = async () => ({ ...SAVED, service_tax_basis: 'payment' });
+    const sentence = 'The SST Payable account in Reports is credited when the invoice is posted, so its balance is not item 12 on a payment-basis return.';
+    expect(await render()).toContain(sentence);
+    // Invoice basis and the sales return still agree with the ledger, so neither carries the note.
+    state.settings = async () => SAVED;
+    expect(await render()).not.toContain('SST Payable account in Reports');
+    state.settings = async () => ({ ...SAVED, service_tax_basis: 'payment' });
+    expect(await render({ tax: 'sales' })).not.toContain('SST Payable account in Reports');
+  });
+
   it('keeps the sales return of a payment-basis workspace on the invoice date', async () => {
     state.settings = async () => ({ ...SAVED, service_tax_basis: 'payment' });
     state.rows = async () => ({
