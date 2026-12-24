@@ -17,6 +17,7 @@ minimumReleaseAgeExclude:
 
 overrides:
   cross-spawn: 7.1.2
+  es-toolkit: 1.53.1
   undici: 7.30.5
   body-parser: 2.4.0
   hono: 4.13.26
